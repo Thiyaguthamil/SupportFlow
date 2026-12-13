@@ -1,0 +1,112 @@
+{
+  "profiling": {
+    "timestamp": "2026-08-24T14:13:43.149856",
+    "shape": {
+      "rows": 26872,
+      "columns": 5
+    },
+    "columns": [
+      "flags",
+      "instruction",
+      "category",
+      "intent",
+      "response"
+    ],
+    "dtypes": {
+      "flags": "str",
+      "instruction": "str",
+      "category": "str",
+      "intent": "str",
+      "response": "str"
+    },
+    "missing_values": {
+      "flags": 0,
+      "instruction": 0,
+      "category": 0,
+      "intent": 0,
+      "response": 0
+    },
+    "missing_pct": {
+      "flags": 0.0,
+      "instruction": 0.0,
+      "category": 0.0,
+      "intent": 0.0,
+      "response": 0.0
+    },
+    "full_duplicates": 0,
+    "category_distribution": {
+      "ACCOUNT": 5986,
+      "ORDER": 3988,
+      "REFUND": 2992,
+      "INVOICE": 1999,
+      "CONTACT": 1999,
+      "PAYMENT": 1998,
+      "FEEDBACK": 1997,
+      "DELIVERY": 1994,
+      "SHIPPING": 1970,
+      "SUBSCRIPTION": 999,
+      "CANCEL": 950
+    },
+    "intent_distribution": {
+      "check_invoice": 1000,
+      "complaint": 1000,
+      "contact_customer_service": 1000,
+      "edit_account": 1000,
+      "switch_account": 1000,
+      "check_payment_methods": 999,
+      "contact_human_agent": 999,
+      "delivery_period": 999,
+      "get_invoice": 999,
+      "newsletter_subscription": 999,
+      "payment_issue": 999,
+      "registration_problems": 999,
+      "cancel_order": 998,
+      "place_order": 998,
+      "track_refund": 998,
+      "change_order": 997,
+      "check_refund_policy": 997,
+      "create_account": 997,
+      "get_refund": 997,
+      "review": 997,
+      "set_up_shipping_address": 997,
+      "delete_account": 995,
+      "delivery_options": 995,
+      "recover_password": 995,
+      "track_order": 995,
+      "change_shipping_address": 973,
+      "check_cancellation_fee": 950
+    },
+    "n_categories": 11,
+    "n_intents": 27,
+    "instruction_length": {
+      "mean": 46.88951324799047,
+      "median": 48.0,
+      "min": 6,
+      "max": 92,
+      "std": 10.89757812850057
+    },
+    "duplicate_instruction_intent_pairs": 2237,
+    "duplicate_instructions_any_intent": 2237
+  },
+  "cleaning": {
+    "initial_rows": 26872,
+    "final_rows": 26872,
+    "rows_removed": 0,
+    "decisions": [
+      {
+        "action": "documented_duplicate_instructions",
+        "count": 3226,
+        "reason": "Same instruction mapped to different intents \u2014 kept as valid multi-label cases"
+      },
+      {
+        "action": "final_dataset",
+        "rows": 26872,
+        "columns": [
+          "text",
+          "category",
+          "intent"
+        ]
+      }
+    ]
+  }
+}

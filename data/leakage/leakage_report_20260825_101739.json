@@ -1,0 +1,215 @@
+{
+  "timestamp": "2026-08-25T10:17:39.888306",
+  "target_column": "target_success",
+  "total_issues": 19,
+  "issues_by_severity": {
+    "critical": 3,
+    "high": 16,
+    "medium": 0,
+    "low": 0
+  },
+  "issues": [
+    {
+      "severity": "high",
+      "category": "target_leakage",
+      "feature": "resolved_at",
+      "description": "Feature 'resolved_at' name suggests target-derived information",
+      "evidence": {
+        "pattern": "resolved"
+      },
+      "recommendation": "Review 'resolved_at' \u2014 may leak target info"
+    },
+    {
+      "severity": "high",
+      "category": "target_leakage",
+      "feature": "closed_at",
+      "description": "Feature 'closed_at' name suggests target-derived information",
+      "evidence": {
+        "pattern": "closed"
+      },
+      "recommendation": "Review 'closed_at' \u2014 may leak target info"
+    },
+    {
+      "severity": "high",
+      "category": "target_leakage",
+      "feature": "evt_status_changes",
+      "description": "Feature 'evt_status_changes' name suggests target-derived information",
+      "evidence": {
+        "pattern": "status_change"
+      },
+      "recommendation": "Review 'evt_status_changes' \u2014 may leak target info"
+    },
+    {
+      "severity": "high",
+      "category": "target_leakage",
+      "feature": "cust_resolution_rate",
+      "description": "Feature 'cust_resolution_rate' name suggests target-derived information",
+      "evidence": {
+        "pattern": "resolution"
+      },
+      "recommendation": "Review 'cust_resolution_rate' \u2014 may leak target info"
+    },
+    {
+      "severity": "critical",
+      "category": "temporal_leakage",
+      "feature": "first_response_at",
+      "description": "Feature 'first_response_at' uses timestamp from after ticket creation",
+      "evidence": {
+        "column": "first_response_at"
+      },
+      "recommendation": "Remove 'first_response_at' \u2014 not available at prediction time"
+    },
+    {
+      "severity": "critical",
+      "category": "temporal_leakage",
+      "feature": "resolved_at",
+      "description": "Feature 'resolved_at' uses timestamp from after ticket creation",
+      "evidence": {
+        "column": "resolved_at"
+      },
+      "recommendation": "Remove 'resolved_at' \u2014 not available at prediction time"
+    },
+    {
+      "severity": "critical",
+      "category": "temporal_leakage",
+      "feature": "closed_at",
+      "description": "Feature 'closed_at' uses timestamp from after ticket creation",
+      "evidence": {
+        "column": "closed_at"
+      },
+      "recommendation": "Remove 'closed_at' \u2014 not available at prediction time"
+    },
+    {
+      "severity": "high",
+      "category": "id_leakage",
+      "feature": "customer_id",
+      "description": "ID column 'customer_id' may encode entity-specific patterns",
+      "evidence": {
+        "column": "customer_id",
+        "unique_values": 3
+      },
+      "recommendation": "Consider removing 'customer_id' or using entity embeddings"
+    },
+    {
+      "severity": "high",
+      "category": "id_leakage",
+      "feature": "category_id",
+      "description": "ID column 'category_id' may encode entity-specific patterns",
+      "evidence": {
+        "column": "category_id",
+        "unique_values": 3
+      },
+      "recommendation": "Consider removing 'category_id' or using entity embeddings"
+    },
+    {
+      "severity": "high",
+      "category": "id_leakage",
+      "feature": "assigned_agent_id",
+      "description": "ID column 'assigned_agent_id' may encode entity-specific patterns",
+      "evidence": {
+        "column": "assigned_agent_id",
+        "unique_values": 2
+      },
+      "recommendation": "Consider removing 'assigned_agent_id' or using entity embeddings"
+    },
+    {
+      "severity": "high",
+      "category": "feature_leakage",
+      "feature": "created_hour",
+      "description": "High correlation (0.814) with target 'target_is_resolved'",
+      "evidence": {
+        "correlation": 0.813733471206735,
+        "target": "target_is_resolved"
+      },
+      "recommendation": "Review 'created_hour' \u2014 high correlation may indicate leakage"
+    },
+    {
+      "severity": "high",
+      "category": "feature_leakage",
+      "feature": "created_dayofweek_sin",
+      "description": "High correlation (0.736) with target 'target_is_resolved'",
+      "evidence": {
+        "correlation": 0.7357695895588938,
+        "target": "target_is_resolved"
+      },
+      "recommendation": "Review 'created_dayofweek_sin' \u2014 high correlation may indicate leakage"
+    },
+    {
+      "severity": "high",
+      "category": "feature_leakage",
+      "feature": "created_hour_sin",
+      "description": "High correlation (-0.826) with target 'target_is_resolved'",
+      "evidence": {
+        "correlation": -0.8259771040570192,
+        "target": "target_is_resolved"
+      },
+      "recommendation": "Review 'created_hour_sin' \u2014 high correlation may indicate leakage"
+    },
+    {
+      "severity": "high",
+      "category": "feature_leakage",
+      "feature": "created_hour",
+      "description": "High correlation (0.814) with target 'target_success'",
+      "evidence": {
+        "correlation": 0.813733471206735,
+        "target": "target_success"
+      },
+      "recommendation": "Review 'created_hour' \u2014 high correlation may indicate leakage"
+    },
+    {
+      "severity": "high",
+      "category": "feature_leakage",
+      "feature": "created_dayofweek_sin",
+      "description": "High correlation (0.736) with target 'target_success'",
+      "evidence": {
+        "correlation": 0.7357695895588938,
+        "target": "target_success"
+      },
+      "recommendation": "Review 'created_dayofweek_sin' \u2014 high correlation may indicate leakage"
+    },
+    {
+      "severity": "high",
+      "category": "feature_leakage",
+      "feature": "created_hour_sin",
+      "description": "High correlation (-0.826) with target 'target_success'",
+      "evidence": {
+        "correlation": -0.8259771040570192,
+        "target": "target_success"
+      },
+      "recommendation": "Review 'created_hour_sin' \u2014 high correlation may indicate leakage"
+    },
+    {
+      "severity": "high",
+      "category": "feature_leakage",
+      "feature": "created_hour",
+      "description": "High correlation (0.814) with target 'target_status'",
+      "evidence": {
+        "correlation": 0.813733471206735,
+        "target": "target_status"
+      },
+      "recommendation": "Review 'created_hour' \u2014 high correlation may indicate leakage"
+    },
+    {
+      "severity": "high",
+      "category": "feature_leakage",
+      "feature": "created_dayofweek_sin",
+      "description": "High correlation (0.736) with target 'target_status'",
+      "evidence": {
+        "correlation": 0.7357695895588938,
+        "target": "target_status"
+      },
+      "recommendation": "Review 'created_dayofweek_sin' \u2014 high correlation may indicate leakage"
+    },
+    {
+      "severity": "high",
+      "category": "feature_leakage",
+      "feature": "created_hour_sin",
+      "description": "High correlation (-0.826) with target 'target_status'",
+      "evidence": {
+        "correlation": -0.8259771040570192,
+        "target": "target_status"
+      },
+      "recommendation": "Review 'created_hour_sin' \u2014 high correlation may indicate leakage"
+    }
+  ]
+}

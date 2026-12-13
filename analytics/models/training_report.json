@@ -1,0 +1,272 @@
+{
+  "timestamp": "2026-08-24T13:25:51.507923",
+  "model_name": "tfidf_logreg_category",
+  "dataset": {
+    "total_samples": 8469,
+    "train_samples": 5927,
+    "val_samples": 1271,
+    "test_samples": 1271,
+    "n_categories": 5,
+    "categories": [
+      "Billing Inquiry",
+      "Cancellation Request",
+      "Product Inquiry",
+      "Refund Request",
+      "Technical Issue"
+    ],
+    "split_strategy": "stratified 70/15/15 (historical_import, no reliable chronology)"
+  },
+  "val_metrics": {
+    "accuracy": 0.1966955153422502,
+    "macro_f1": 0.19547968940254715,
+    "weighted_f1": 0.1958435892343542
+  },
+  "test_metrics": {
+    "accuracy": 0.1951219512195122,
+    "macro_precision": 0.19538017071721553,
+    "macro_recall": 0.19451398234557332,
+    "macro_f1": 0.1937424258406665,
+    "weighted_f1": 0.19402624915141845,
+    "per_class": {
+      "Billing Inquiry": {
+        "precision": 0.17307692307692307,
+        "recall": 0.1469387755102041,
+        "f1-score": 0.15894039735099338,
+        "support": 245
+      },
+      "Cancellation Request": {
+        "precision": 0.2097560975609756,
+        "recall": 0.16862745098039217,
+        "f1-score": 0.18695652173913044,
+        "support": 255
+      },
+      "Product Inquiry": {
+        "precision": 0.21487603305785125,
+        "recall": 0.21138211382113822,
+        "f1-score": 0.21311475409836064,
+        "support": 246
+      },
+      "Refund Request": {
+        "precision": 0.2070063694267516,
+        "recall": 0.24714828897338403,
+        "f1-score": 0.22530329289428075,
+        "support": 263
+      },
+      "Technical Issue": {
+        "precision": 0.17218543046357615,
+        "recall": 0.1984732824427481,
+        "f1-score": 0.18439716312056736,
+        "support": 262
+      }
+    },
+    "confusion_matrix": [
+      [
+        36,
+        57,
+        41,
+        62,
+        49
+      ],
+      [
+        41,
+        43,
+        45,
+        60,
+        66
+      ],
+      [
+        46,
+        31,
+        52,
+        58,
+        59
+      ],
+      [
+        37,
+        31,
+        54,
+        65,
+        76
+      ],
+      [
+        48,
+        43,
+        50,
+        69,
+        52
+      ]
+    ],
+    "confusion_matrix_labels": [
+      "Billing Inquiry",
+      "Cancellation Request",
+      "Product Inquiry",
+      "Refund Request",
+      "Technical Issue"
+    ],
+    "class_distribution": {
+      "Billing Inquiry": 245,
+      "Cancellation Request": 255,
+      "Product Inquiry": 246,
+      "Refund Request": 263,
+      "Technical Issue": 262
+    }
+  },
+  "error_analysis": {
+    "total_errors": 1023,
+    "error_rate": 0.8048780487804879,
+    "top_confused_pairs": [
+      {
+        "true": "Refund Request",
+        "predicted": "Technical Issue",
+        "count": 76
+      },
+      {
+        "true": "Technical Issue",
+        "predicted": "Refund Request",
+        "count": 69
+      },
+      {
+        "true": "Cancellation Request",
+        "predicted": "Technical Issue",
+        "count": 66
+      },
+      {
+        "true": "Billing Inquiry",
+        "predicted": "Refund Request",
+        "count": 62
+      },
+      {
+        "true": "Cancellation Request",
+        "predicted": "Refund Request",
+        "count": 60
+      },
+      {
+        "true": "Product Inquiry",
+        "predicted": "Technical Issue",
+        "count": 59
+      },
+      {
+        "true": "Product Inquiry",
+        "predicted": "Refund Request",
+        "count": 58
+      },
+      {
+        "true": "Billing Inquiry",
+        "predicted": "Cancellation Request",
+        "count": 57
+      },
+      {
+        "true": "Refund Request",
+        "predicted": "Product Inquiry",
+        "count": 54
+      },
+      {
+        "true": "Technical Issue",
+        "predicted": "Product Inquiry",
+        "count": 50
+      }
+    ],
+    "error_samples": [
+      {
+        "subject": "Peripheral compatibility",
+        "true": "Billing Inquiry",
+        "predicted": "Cancellation Request"
+      },
+      {
+        "subject": "Display issue",
+        "true": "Billing Inquiry",
+        "predicted": "Refund Request"
+      },
+      {
+        "subject": "Payment issue",
+        "true": "Technical Issue",
+        "predicted": "Product Inquiry"
+      },
+      {
+        "subject": "Installation support",
+        "true": "Product Inquiry",
+        "predicted": "Billing Inquiry"
+      },
+      {
+        "subject": "Battery life",
+        "true": "Billing Inquiry",
+        "predicted": "Refund Request"
+      },
+      {
+        "subject": "Battery life",
+        "true": "Refund Request",
+        "predicted": "Technical Issue"
+      },
+      {
+        "subject": "Peripheral compatibility",
+        "true": "Technical Issue",
+        "predicted": "Product Inquiry"
+      },
+      {
+        "subject": "Product setup",
+        "true": "Technical Issue",
+        "predicted": "Refund Request"
+      },
+      {
+        "subject": "Payment issue",
+        "true": "Product Inquiry",
+        "predicted": "Cancellation Request"
+      },
+      {
+        "subject": "Display issue",
+        "true": "Refund Request",
+        "predicted": "Product Inquiry"
+      },
+      {
+        "subject": "Installation support",
+        "true": "Refund Request",
+        "predicted": "Product Inquiry"
+      },
+      {
+        "subject": "Cancellation request",
+        "true": "Technical Issue",
+        "predicted": "Billing Inquiry"
+      },
+      {
+        "subject": "Network problem",
+        "true": "Product Inquiry",
+        "predicted": "Technical Issue"
+      },
+      {
+        "subject": "Product recommendation",
+        "true": "Refund Request",
+        "predicted": "Technical Issue"
+      },
+      {
+        "subject": "Battery life",
+        "true": "Product Inquiry",
+        "predicted": "Technical Issue"
+      },
+      {
+        "subject": "Hardware issue",
+        "true": "Refund Request",
+        "predicted": "Cancellation Request"
+      },
+      {
+        "subject": "Hardware issue",
+        "true": "Technical Issue",
+        "predicted": "Billing Inquiry"
+      },
+      {
+        "subject": "Network problem",
+        "true": "Product Inquiry",
+        "predicted": "Technical Issue"
+      },
+      {
+        "subject": "Display issue",
+        "true": "Technical Issue",
+        "predicted": "Refund Request"
+      },
+      {
+        "subject": "Refund request",
+        "true": "Cancellation Request",
+        "predicted": "Refund Request"
+      }
+    ]
+  }
+}
